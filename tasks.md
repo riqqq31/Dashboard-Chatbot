@@ -28,6 +28,6 @@
 - [ ] T13 (opsional): provider NeMo
 
 ## Fase 4 — Deploy
-- [ ] T14: Push ke GitHub (tanpa secrets)
+- [x] T14: Push ke GitHub (tanpa secrets) — https://github.com/riqqq31/Dashboard-Chatbot
 - [ ] T15: Deploy di Streamlit Community Cloud, isi secrets di dashboard-nya
 - [x] T16: Uji 10 pertanyaan chatbot dengan `gemini-3.5-flash-lite`; angka cocok
