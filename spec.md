@@ -72,8 +72,8 @@ Sumber: `UTS BI.pbix` (2 halaman), diekstrak dari data model dan diverifikasi te
 | Chart | Plotly Express (default) |
 | Data | pandas, CSV di `data/` |
 | LLM | Gemini via `google-genai` (default); NeMo via endpoint OpenAI-compatible NVIDIA |
-| Secrets | `st.secrets` (prod), `.streamlit/secrets.toml` (lokal, di-gitignore) |
-| Deploy | Streamlit Community Cloud |
+| Secrets | `st.secrets` (prod), `.streamlit/secrets.toml` (lokal, di-gitignore), fallback environment variable |
+| Deploy | Docker (disarankan, mendukung semua host) atau Streamlit Community Cloud; Vercel tidak didukung |
 
 ## 5. Struktur folder
 ```
@@ -148,6 +148,7 @@ GEMINI_API_KEY = "..."
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 NVIDIA_API_KEY = "..."
 ```
+Urutan pembacaan: `st.secrets` → environment variable (`LLM_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`). Jadi di Docker/host lain cukup set env, tanpa file secrets.
 
 ## 10. Acceptance criteria
 - [ ] Semua KPI cocok dengan Power BI

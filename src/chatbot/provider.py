@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -164,28 +165,33 @@ class GeminiProvider:
         return LLMReply(text=text, raw=raw)
 
 
-def provider_from_secrets() -> tuple[LLMProvider | None, str | None]:
-    """Bangun provider dari st.secrets; kembalikan pesan jika belum siap."""
+def _setting(key: str, default: str | None = None) -> str | None:
+    """Ambil nilai dari st.secrets, fallback ke environment variable (Docker)."""
     import streamlit as st
 
     try:
-        provider = st.secrets.get("LLM_PROVIDER", "gemini")
+        value = st.secrets.get(key)
     except Exception:
-        return None, "Secrets belum dikonfigurasi. Tambahkan `.streamlit/secrets.toml`."
+        value = None
+    if value in (None, ""):
+        value = os.environ.get(key)
+    return value if value not in (None, "") else default
+
+
+def provider_from_secrets() -> tuple[LLMProvider | None, str | None]:
+    """Bangun provider dari st.secrets/env; kembalikan pesan jika belum siap."""
+    provider = _setting("LLM_PROVIDER", "gemini")
 
     if provider == "gemini":
-        try:
-            api_key = st.secrets["GEMINI_API_KEY"]
-            model = st.secrets.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-        except Exception:
-            return None, (
-                "Chatbot belum dikonfigurasi. Isi `GEMINI_API_KEY` "
-                "(dan opsional `GEMINI_MODEL`) di secrets."
-            )
+        api_key = _setting("GEMINI_API_KEY")
         if not api_key:
-            return None, "`GEMINI_API_KEY` masih kosong."
+            return None, (
+                "Chatbot belum dikonfigurasi. Isi `GEMINI_API_KEY` di `.streamlit/secrets.toml` "
+                "atau environment variable."
+            )
+        model = _setting("GEMINI_MODEL", "gemini-3.5-flash-lite")
         try:
-            return GeminiProvider(api_key=str(api_key), model=str(model)), None
+            return GeminiProvider(api_key=api_key, model=str(model)), None
         except Exception:
             return None, "Gagal menyiapkan client Gemini. Periksa API key."
 
