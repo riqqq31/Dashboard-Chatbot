@@ -73,7 +73,7 @@ Sumber: `UTS BI.pbix` (2 halaman), diekstrak dari data model dan diverifikasi te
 | Data | pandas, CSV di `data/` |
 | LLM | Gemini via `google-genai` (default); NeMo via endpoint OpenAI-compatible NVIDIA |
 | Secrets | `st.secrets` (prod), `.streamlit/secrets.toml` (lokal, di-gitignore), fallback environment variable |
-| Deploy | Docker (disarankan, mendukung semua host) atau Streamlit Community Cloud; Vercel tidak didukung |
+| Deploy | Streamlit Community Cloud |
 
 ## 5. Struktur folder
 ```

@@ -29,6 +29,5 @@
 
 ## Fase 4 — Deploy
 - [x] T14: Push ke GitHub (tanpa secrets) — https://github.com/riqqq31/Dashboard-Chatbot
-- [x] T14b: Docker (`Dockerfile`, `.dockerignore`) + secrets fallback ke environment variable
-- [ ] T15: Deploy: `docker build/run` (atau host Docker: Render/Railway/Fly), isi `GEMINI_API_KEY` lewat env
+- [ ] T15: Deploy di Streamlit Community Cloud, isi secrets di dashboard-nya
 - [x] T16: Uji 10 pertanyaan chatbot dengan `gemini-3.5-flash-lite`; angka cocok
