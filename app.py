@@ -45,6 +45,7 @@ with main_col:
         ["Dashboard 1", "Evaluasi XGBoost"],
         key="main_tabs",
         default="Dashboard 1",
+        on_change="rerun",
     )
 
     with tab_dashboard:
