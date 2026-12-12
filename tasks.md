@@ -4,7 +4,7 @@
 - [x] T0a: Data CSV `data/hasil_powerbi.csv` (13 kolom sumber, 200 baris; 160 Training / 40 Uji)
 - [x] T0b: DAX + format measure (MAE, RMSE, MAPE, R2) tercatat di `spec.md` §3
 - [x] T0c: Inventory halaman, KPI, visual, filter terisi di `spec.md` §3
-- [ ] Bikin API key Gemini (Google AI Studio)
+- [x] Bikin API key Gemini (Google AI Studio)
 
 ## Fase 1 — Skeleton
 - [x] T1: Struktur folder, `requirements.txt` (pin), `.gitignore`, `.streamlit/config.toml`
@@ -29,5 +29,5 @@
 
 ## Fase 4 — Deploy
 - [x] T14: Push ke GitHub (tanpa secrets) — https://github.com/riqqq31/Dashboard-Chatbot
-- [ ] T15: Deploy di Streamlit Community Cloud, isi secrets di dashboard-nya
+- [x] T15: Deploy di Streamlit Community Cloud, isi secrets di dashboard-nya — https://dashboard-chatbot-naw4yml2hsnv5zkxudsdf6.streamlit.app/
 - [x] T16: Uji 10 pertanyaan chatbot dengan `gemini-3.5-flash-lite`; angka cocok
